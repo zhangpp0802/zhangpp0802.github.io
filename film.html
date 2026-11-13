@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Yiran Zhang">
+    <meta name="description" content="Yiran Zhang's thoughts on 4D cinema and a 48-hour film marathon in Shanghai.">
+    <title>Film — Yiran Zhang</title>
+    <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon">
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #e9e3d5;
+        --muted: #aaa394;
+        --paper: #11110f;
+        --accent: #d3ef75;
+        --line: rgba(233, 227, 213, .22);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 82% 24%, rgba(108, 57, 39, .24), transparent 34rem),
+          var(--paper);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        line-height: 1.65;
+      }
+
+      a {
+        color: inherit;
+        text-decoration-color: var(--accent);
+        text-underline-offset: .25em;
+      }
+
+      a:hover,
+      a:focus-visible {
+        color: var(--accent);
+      }
+
+      .page {
+        width: min(100% - 48px, 1120px);
+        margin: 0 auto;
+      }
+
+      .masthead {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 28px 0;
+        border-bottom: 1px solid var(--line);
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+
+      .masthead a {
+        text-decoration: none;
+      }
+
+      .masthead .back {
+        color: var(--muted);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr);
+        gap: 48px;
+        align-items: center;
+        min-height: 630px;
+        padding: 70px 0 90px;
+      }
+
+      .eyebrow,
+      .section-label {
+        color: var(--accent);
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        letter-spacing: .04em;
+      }
+
+      h1 {
+        max-width: 720px;
+        margin: 22px 0;
+        font-size: clamp(58px, 9vw, 112px);
+        font-weight: 400;
+        letter-spacing: -.075em;
+        line-height: .92;
+      }
+
+      h1 em {
+        color: var(--accent);
+        font-weight: 400;
+      }
+
+      .intro {
+        max-width: 570px;
+        color: #c9c2b4;
+        font-size: clamp(18px, 2vw, 22px);
+        line-height: 1.6;
+      }
+
+      .art {
+        position: relative;
+        display: grid;
+        min-height: 390px;
+        place-items: center;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background:
+          linear-gradient(145deg, transparent 48%, rgba(211, 239, 117, .08) 49%, transparent 50%),
+          radial-gradient(circle at 50% 50%, rgba(191, 82, 50, .45), rgba(38, 29, 24, .3) 34%, transparent 65%);
+      }
+
+      .art::before,
+      .art::after,
+      .orbit {
+        position: absolute;
+        width: min(70%, 280px);
+        aspect-ratio: 1;
+        border: 1px solid rgba(233, 227, 213, .38);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .art::before {
+        transform: rotateX(68deg) rotate(-24deg);
+      }
+
+      .art::after {
+        transform: rotateY(68deg) rotate(24deg);
+      }
+
+      .orbit {
+        transform: rotate(45deg);
+      }
+
+      .core {
+        z-index: 1;
+        display: grid;
+        width: 112px;
+        aspect-ratio: 1;
+        place-items: center;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #f5c282, #bc593d 48%, #482b25 80%);
+        box-shadow: 0 0 90px rgba(212, 102, 62, .32);
+        color: #17120f;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        letter-spacing: .12em;
+      }
+
+      .art-note {
+        position: absolute;
+        right: 18px;
+        bottom: 14px;
+        color: var(--muted);
+        font-family: Arial, sans-serif;
+        font-size: 10px;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+
+      .section {
+        display: grid;
+        grid-template-columns: minmax(140px, .55fr) minmax(0, 1.45fr);
+        gap: 54px;
+        padding: 58px 0 68px;
+        border-top: 1px solid var(--line);
+      }
+
+      h2 {
+        margin: 0;
+        font-size: clamp(32px, 4vw, 48px);
+        font-weight: 400;
+        letter-spacing: -.045em;
+        line-height: 1.12;
+      }
+
+      .section-copy {
+        max-width: 680px;
+      }
+
+      .section-copy p {
+        margin: 0 0 22px;
+        color: #c9c2b4;
+      }
+
+      .marathon {
+        position: relative;
+        margin: 8px 0 70px;
+        padding: 50px clamp(24px, 6vw, 72px);
+        overflow: hidden;
+        background: #d3ef75;
+        color: #171812;
+      }
+
+      .marathon .section-label {
+        color: #4a5426;
+      }
+
+      .marathon h2 {
+        max-width: 600px;
+        margin: 14px 0 18px;
+      }
+
+      .marathon p {
+        max-width: 660px;
+        margin: 0;
+      }
+
+      .marathon-mark {
+        position: absolute;
+        right: 5%;
+        bottom: -90px;
+        color: rgba(23, 24, 18, .08);
+        font-family: Arial, sans-serif;
+        font-size: clamp(180px, 30vw, 340px);
+        font-weight: 700;
+        letter-spacing: -.12em;
+        line-height: 1;
+        pointer-events: none;
+      }
+
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 0 0 34px;
+        color: var(--muted);
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+      }
+
+      @media (max-width: 700px) {
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 34px;
+          min-height: auto;
+          padding: 66px 0;
+        }
+
+        .art {
+          min-height: 320px;
+        }
+
+        .section {
+          grid-template-columns: 1fr;
+          gap: 20px;
+          padding: 42px 0;
+        }
+
+      }
+
+      @media (max-width: 420px) {
+        .page {
+          width: min(100% - 32px, 1120px);
+        }
+
+        .masthead {
+          align-items: flex-start;
+          gap: 16px;
+          font-size: 10px;
+        }
+
+        .footer {
+          flex-direction: column;
+          gap: 8px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <a href="index.html">Yiran Zhang</a>
+        <a class="back" href="index.html">← Back to the homepage</a>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div>
+            <div class="eyebrow">A little about me and the movies</div>
+            <h1 id="page-title">I never want a film to end at the <em>screen.</em></h1>
+            <p class="intro">
+              Movies have been part of my life in a few different ways: I wrote reviews for YingPingRen, once held a 48-hour film marathon in Shanghai, and still find myself imagining what cinema might feel like if we could step inside it.
+            </p>
+          </div>
+          <div class="art" role="img" aria-label="An abstract, glowing form surrounded by intersecting orbital rings">
+            <span class="orbit"></span>
+            <span class="core">INTO</span>
+            <span class="art-note">Somewhere between the screen and the world</span>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="four-dimensions">
+          <div>
+            <div class="section-label">An idea I keep coming back to</div>
+          </div>
+          <div class="section-copy">
+            <h2 id="four-dimensions">What if the movie came all the way into the room?</h2>
+            <p>
+              I keep wondering what it would be like if a film didn't stop at the edge of the screen. The idea of 4D film that excites me isn't just adding effects for a reaction; it's finding a more immersive way to feel close to a story and the world inside it.
+            </p>
+            <p>
+              I don't have a finished answer for what 4D cinema should be. I think of it as an open possibility—bringing image, space, and the audience together so watching might feel a little more like being there.
+            </p>
+          </div>
+        </section>
+
+        <section class="marathon" aria-labelledby="shanghai-title">
+          <div class="section-label">One long weekend in Shanghai</div>
+          <h2 id="shanghai-title">I once spent 48 hours with the movies.</h2>
+          <p>
+            I held a 48-hour film marathon in Shanghai. For me, it was a reminder that watching films can be something we share—a room, a stretch of time, and stories we experience together.
+          </p>
+          <span class="marathon-mark" aria-hidden="true">48</span>
+        </section>
+
+        <section class="section" aria-labelledby="writing-title">
+          <div>
+            <div class="section-label">Notes after the credits</div>
+          </div>
+          <div class="section-copy">
+            <h2 id="writing-title">I used to write about the films I watched.</h2>
+            <p>
+              I also used to write movie reviews for the YingPingRen blog. Writing about a film gave me another way to spend time with it after the credits—to notice what stayed with me and try to put that feeling into words.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Still thinking about the next film.</span>
+        <a href="mailto:zhan5058@purdue.edu">Say hello</a>
+      </footer>
+    </div>
+  </body>
+</html>
